@@ -1,0 +1,130 @@
+/* ════════════════════════════════════════════════════════
+   Club Info_Tech — resultats.css
+   Style spécifique pour les résultats des concours
+   ════════════════════════════════════════════════════════ */
+
+/* Faire la carte de résultats sous forme de grand carré */
+.card {
+  aspect-ratio: 1 / 1;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card h3 {
+  flex-shrink: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+thead tr {
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  color: white;
+}
+
+th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8faff;
+}
+
+/* Mise en évidence du vainqueur */
+tr.winner {
+  background: linear-gradient(90deg, #fef3c7, #fffbeb) !important;
+  font-weight: 600;
+}
+
+tr.winner td:last-child {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+/* Aucun participant */
+.no-participants {
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+  padding: 2rem 0;
+}
+
+/* Formulaire de filtrage */
+.filter-form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.filter-form select {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: #fafbfc;
+  cursor: pointer;
+  min-width: 280px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.filter-form select:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+@media (max-width: 768px) {
+  table {
+    font-size: 0.82rem;
+  }
+  th,
+  td {
+    padding: 0.6rem 0.6rem;
+  }
+  .filter-form {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .filter-form select {
+    min-width: 100%;
+  }
+}
